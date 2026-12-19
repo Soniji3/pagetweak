@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "PageTweak Pro",
+  "version": "2.0.0",
+  "description": "Visual website editor by Laks Soni (Soniji): select any element, restyle it live, undo/redo, save per site, and export clean CSS.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle PageTweak Pro by Laks Soni (Alt+Shift+E)",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Toggle PageTweak Pro on this page"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "lib/autoload.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "version_name": "2.0.0 by Laks Soni (Soniji)",
+  "author": "Laks Soni",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/icon-16.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

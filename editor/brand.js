@@ -1,0 +1,13 @@
+/*! PageTweak Pro | Copyright (c) 2026 Laks Soni (Soniji) | MIT License */
+(() => {
+  const PT = window.PT; if (!PT) return;
+  // Avatar shown in the editor. To change it, just replace assets/icon-16.png and reload the extension.
+  const AVATAR_FILE = "assets/icon-16.png";
+  const fallback = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAASFBMVEWgn5/Av8Dg39/o6Oj4+PgHBwYUFBTLy8vX19eYmJgmJiY3Nze4uLhXV1enpqZnZ2d2dnZGRkaHh4fg3+AgIB9AP0B/gH+fn6BJTNXvAAAAGHRSTlP////////////////////////////////gEcFnAAAEfklEQVR42pWWi5IjJwxFJwGBQLw3j///01yp6Xa3PZNUKFft2sNBQlcPvtz/WD5S5Bmcd46/ftpzrLcfV/C+Zh/ZfwsqEFtaYzV+sF66GSVi9/UJceoSQshZcqBZbiRT8TJ9rjXHr/dbDKEgPZXIWHFlqnyiPpEv5Ab8DfQAPVfKvbH7BcYWcwqUNuln9aFHmO2h3UHfAq2L2Ytjpbr/nmWQC913ivc7+kGjxydm6KJ8uBsnpZ6Vu0XVs1CL9ZMDWUKIhzocqQ1wLx1xa4kufYCI0O8cG9FKrag4lXDIKwH8os6xjM5vVGxjZkijKwQZ7JdyJwi3F7eUxt2iqgFBpS/YgpOlpSFhHClxgBAolYS1Jr+wNKFNimCYG3KCQq5r5SNQB8g0ylIwzR1VjiMHWQrhS5t0Lkkz8Al6kWhYarOxWVshqLHjjA4g4KOLQpK8gwNHS9pgXQys5TBK21zLhoHbRhfueVgM/QJ7h2+TamkHxzy2KTUptfc+e0dxAIQS21GLjkOetJi2y01ODlJAyaYrUdPM8fkyqNERCFpWYZOjn16Cq3XOaiFs8BUgU2rpcpVygaBWU6UjFJKn3Fwdy8CuYLzAlvR2MF+gdReLZdC02c5q8kDZBNUfFtuwfRTO+IVQV+0j7C9qkzJythLfQDVHYWai+76qed2q5HzpuAYtk4NpNTWXt1bnhahbvtR4dDvUs7mLP4ydAGE0Nb8V3ufig0IQaFB2p0Se4Fd0sHLmKvRfYnGHQ/BVIci+dHOM/rUamSxndUDHZCaodqrT/gdZhv9cyW5wgShUs4f4yTTDxc2GfWXAUXcn9ULRneA4olLrcfWQMBuwaW0Z5jjhiMD36E/QaR6LQmQeHz5GATGqGI3axUGm1NnYd1nlTFcRWBRdUl/j36NmdcYig36wQr2DYoHcXLgupSmjB4pFttMf0qPcQJ9CPjQ0MG+MMTUKZhOCtiMqCA0K6mUxOg2PVCs9kj0YxQwtOhz1Pi+0XrJ+c3U5/5uehPBrUE+QjxjhlyPnip5C2T1AVJZfcExHk9xkiw0NZ15fObyDPfiBG1RVON8UL6P2dE31UYOE6O8gYtXUrYpDA/ufFrMP6wHmbpKrvJOK/5dV5d0iwjYX3Kz562N34TSiH0gaSPe8Y9b468ev9WnxCw2Lst0h0i1XdTZiN/qI/Oljdx8gwjJ3HrgzWfe0mpYvaSzPVlB3P4ec80ZPf4LoO6dahSa/1+5cKaJrav4Xiu4O4odsd0sYbg9Q87DXKTJhub4Fx5IH1+9jkhBq4AbO3LsOjZJQLO1NjuMpVrRAFiPRo3sFyJ2PQWyAaDrhnqA+j6xlouuU4Z+hXbSr61Lj8ez0FvOio76sB+qsSXl7crpvQNSb5Tk6UErxYZTtK9P6DkS+qSpOu8zMfw3XnH/6LMTuOxATT0xKbT0050RjPeJydtXhvwf1DkdDs7mD3tdbr67oS4dbfZXxB6hv2KOH7DmneM0V+mu7b/4ncIWdeDOf0y5cb6OQvPsvkJfkczDvf/Lg+7ue/wGD1VFMvmTFWAAAAABJRU5ErkJggg==";   // used only if the file can't be loaded
+  // Optional: to show your own image instead of the drawn PageTweak sticker, put it in assets/ and set e.g. "assets/logo-badge.png"
+  // (also add that path to web_accessible_resources in manifest.json).
+  const BADGE_FILE = null;
+  let url = null, badge = null;
+  try { url = chrome.runtime.getURL(AVATAR_FILE); if (BADGE_FILE) badge = chrome.runtime.getURL(BADGE_FILE); } catch (e) { /* not in an extension context */ }
+  PT.BRAND = Object.assign(PT.BRAND || {}, { avatar: url || fallback, avatarFallback: fallback, badge });
+})();
