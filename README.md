@@ -22,7 +22,7 @@ undo/redo everything, save edits per site, and export clean CSS.
 2. Open any http(s) page and click the toolbar icon (or press **Alt+Shift+E**).
 
 ## Live changes vs. exported changes
-
+   
 Everything you do is a **temporary, local change in your browser**. It does not touch the real site's
 source or server. Use **Save** to keep edits in this browser (re-applied on your next visit) and **Export**
 to take them elsewhere (CSS file, JSON, HTML snapshot).
